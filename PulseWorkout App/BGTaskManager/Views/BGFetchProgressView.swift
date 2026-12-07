@@ -11,10 +11,12 @@ import SwiftUI
 struct BGStatsRebuildProgresssView: View {
     @Environment(\.dismiss) private var dismiss
 
+    @ObservedObject var bgTaskManager: BGTaskManager
     @ObservedObject var refreshParameters: BGFetchParameters
-    
-    init(refreshParameters: BGFetchParameters) {
-        self.refreshParameters = refreshParameters
+
+    init(bgTaskManager: BGTaskManager) {
+        self.bgTaskManager = bgTaskManager
+        self.refreshParameters = bgTaskManager.bgFetchParameters
     }
     
     
@@ -28,20 +30,14 @@ struct BGStatsRebuildProgresssView: View {
                     Text("Last recalculation results")
                 }
                 Spacer()
+                
+                BGFetchCancelResumeView(bgTaskManager: bgTaskManager)
 
             }
             
             Divider()
             
             BGFetchProgressView(refreshParameters: refreshParameters)
-            
-            if refreshParameters.inProgress {
-                
-                Button("Cancel") {
-                    refreshParameters.cancelRequest()
-                    dismiss()
-                }
-            }
 
         }.padding()
     }
@@ -51,38 +47,96 @@ struct BGStatsRebuildProgresssView: View {
 struct BGStravaFetchProgresssView: View {
     @Environment(\.dismiss) private var dismiss
 
+    @ObservedObject var bgTaskManager: BGTaskManager
     @ObservedObject var refreshParameters: BGFetchParameters
     
-    init(refreshParameters: BGFetchParameters) {
-        self.refreshParameters = refreshParameters
+    init(bgTaskManager: BGTaskManager) {
+        self.bgTaskManager = bgTaskManager
+        self.refreshParameters = bgTaskManager.bgFetchParameters
     }
     
     
     var body: some View {
         VStack{
             HStack{
-                Image("StravaIcon").resizable().frame(width: 30, height: 30)
-                if refreshParameters.inProgress {
-                    Text("Status").foregroundColor(Color("StravaColor"))
-                } else {
-                    Text("Last fetch results")
+                Image("StravaIcon").resizable().frame(width: 25, height: 25)
+                     .padding(.leading, 5)
+                VStack{
+                    Spacer()
+                    if refreshParameters.inProgress {
+                        Text("Strava fetch").foregroundColor(Color("StravaColor"))
+                    } else {
+                        Text("Last fetch results")
+                    }
+                    Spacer()
                 }
+
                 Spacer()
+
+                BGFetchCancelResumeView(bgTaskManager: bgTaskManager)
 
             }
             
-            Divider()
+            Divider().padding(.vertical, 5)
             
             BGFetchProgressView(refreshParameters: refreshParameters)
 
-            if refreshParameters.inProgress {
+            Divider().padding(.vertical, 5)
+            
+        }.padding(.horizontal).padding(.bottom).padding(.top, 5)
+    }
+}
 
-                Button("Cancel") {
+
+struct BGFetchCancelResumeView: View {
+    @Environment(\.dismiss) private var dismiss
+
+    @ObservedObject var bgTaskManager: BGTaskManager
+    @ObservedObject var refreshParameters: BGFetchParameters
+    
+    init(bgTaskManager: BGTaskManager) {
+        self.bgTaskManager = bgTaskManager
+        self.refreshParameters = bgTaskManager.bgFetchParameters
+    }
+
+    var body: some View {
+        
+        if refreshParameters.inProgress {
+            VStack {
+                Spacer()
+                Button {
                     refreshParameters.cancelRequest()
                     dismiss()
+                } label: {
+                    HStack {
+                        Text("Cancel")
+                        Image(systemName: "stop.circle").resizable().frame(width: 25, height: 25)
+                    }
+                    .foregroundStyle(.secondary)
                 }
+                .buttonStyle(BorderlessButtonStyle())
+                Spacer()
             }
-        }.padding(.horizontal)
+        }
+        
+        if refreshParameters.cancelled {
+
+            VStack {
+                Spacer()
+                Button {
+                    bgTaskManager.submitContinuationTask()
+                    dismiss()
+                } label: {
+                    HStack {
+                        Text("Resume")
+                        Image(systemName: "play.circle").resizable().frame(width: 25, height: 25)
+                    }
+                    .foregroundStyle(.secondary)
+                }
+                .buttonStyle(BorderlessButtonStyle())
+                Spacer()
+            }
+        }
     }
 }
 
@@ -185,7 +239,7 @@ struct BGFetchProgressView: View {
                 if let completeDate = refreshParameters.completeDate {
                     Text("Completion")
                     Spacer()
-                    Text("\(completeDate.formatted(dateStyle)).")
+                    Text("\(completeDate.formatted(dateStyle))")
                         .font(.footnote).foregroundColor(.gray)
                 }
 
@@ -210,7 +264,7 @@ struct BGFetchProgressView: View {
 
 
 #Preview {
-    let refreshParameters = BGFetchParameters(userDefaultsKey: "stravaRefreshParameters")
+    let refreshParameters = BGFetchParameters(userDefaultsKey: "stravaRefreshParameters", pageSize: 10, delaySeconds: 0)
 
     BGFetchProgressView(refreshParameters: refreshParameters)
 

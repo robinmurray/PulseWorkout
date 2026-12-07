@@ -47,8 +47,14 @@ class StatisticsManager: ObservableObject {
     
 //    @Published var BGTaskTestStatus: String = "None"
     /// Persistent parameters to manage background statistics rebuild task
-    @Published var statisticsRebuildParameters = BGFetchParameters(userDefaultsKey: "statisticsRebuildParameters")
+    @Published var statisticsRebuildParameters = BGFetchParameters(userDefaultsKey: "statisticsRebuildParameters",
+                                                                   pageSize: 200,
+                                                                   delaySeconds: 0)
 
+    @Published var statisticsRebuildManager = BGStatsRebuildManager(taskIdentifier: "MurrayNet.PulseWorkout-Phone-App.statsRebuild",
+                                                                    userDefaultsKey: "statisticsRebuildParameters",
+                                                                    pageSize: 200,
+                                                                    delaySeconds: 0)
     
     /// The full set of statistics buckets
     var statsBuckets: StatisticsBucketArray
@@ -223,102 +229,18 @@ class StatisticsManager: ObservableObject {
     }
     
     
-    /*
-    func buildStatisticsTask(completion: @escaping (Bool) -> Void = {_ in}, task: BGTask? = nil) {
-    
-        var progress: Progress?
-        var wasExpired: Bool = false
-        var cloudKitOperation: CKBlockProcessAllActivityRecords?
-        
-        let taskCompletionFunction: () -> Void = {
-            DispatchQueue.main.async {
-                self.refreshInProgress = false
-            }
-            if wasExpired {
-                completion(false)
-            } else {
-                self.copyTempStatsToLive()
-                self.statsBuckets.writeToCK(successCompletion: {
-                    completion(true)
-                    DispatchQueue.main.async {
-                        self.refreshCompleteDate = Date.now
-                        UserDefaults.standard.set(self.refreshCompleteDate, forKey: "statisticsRefreshDate")
-                    }
-                    },
-                    failureCompleation: {completion(false)})
-
-            }
-        }
-        
-        logger.info("Running stats rebuild")
-
-        if let task = task as? BGContinuedProcessingTask {
-            logger.info("Task is BGContinuedProcessingTask")
-            // Check the expiration handler to confirm job completion.
-            task.expirationHandler = {
-                self.logger.info("Task expired")
-                wasExpired = true
-                
-                // Cancel the cloudkit operation if the task was expired
-                if let operation = cloudKitOperation {
-                    operation.cancel()
-                    taskCompletionFunction()
-                }
-            }
-            progress = task.progress
-        }
+    @available(iOS 26.0, *)
+    // Submit a background continued processing task to rebuild all statistics
+    func buildAllStatistics() {
         
         // Clear out the current buckets
         statsBuckets.emptyTempBuckets()
+        copyTempStatsToLive()
+        _ = statsBuckets.write(copyToCK: true)
         
-        // Refill from cloudkit
-        cloudKitOperation = CKBlockProcessAllActivityRecords(
-            blockProcessFunction: {ckRecords in
-
-                self.addActivitiesToTempStats(ckRecordList: ckRecords)
-                
-                // update the live activity widget
-                if let task = task as? BGContinuedProcessingTask {
-                    task.updateTitle("Rebuilding all statistics",
-                                     subtitle: "Completed \(progress!.completedUnitCount)")
- 
-                }
-
-            },
-            completionFunction: taskCompletionFunction,
-            progress: progress)
-        
-        cloudKitOperation!.execute()
-
+        statisticsRebuildManager.submitNewTask(from: nil)
     }
-        */
     
-    @available(iOS 26.0, *)
-    // Submit a background continued processing task to rebuild all statistics
-/*    func submitBuildStatisticsTask() {
-        
-        if refreshInProgress {
-            logger.info("Can't submit request, background processing already active.")
-            return
-        }
-        refreshInProgress = true
-        
-        let request = BGContinuedProcessingTaskRequest(
-            identifier: "MurrayNet.PulseWorkout-Phone-App.statsRebuild",
-            title: "Rebuilding statistics", subtitle: "Starting...")
-
-        logger.info("Submitting background task request")
-        
-        do {
-            try BGTaskScheduler.shared.submit(request)
-            logger.info("Successfully submitted background task request")
-
-        } catch {
-            logger.error("Failed to submit background task: \(error.localizedDescription)")
-        }
-        
-    }
-    */
     
     // Submit a BGAppRefresh task to save to Strava
     func submitStravaSaveTask() {

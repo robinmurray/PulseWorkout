@@ -51,7 +51,11 @@ private func atMaximumOffset() -> Bool {
 struct SettingsResetView: View {
     @ObservedObject var settingsManager: SettingsManager = SettingsManager.shared
     @ObservedObject var statisticsManager: StatisticsManager = StatisticsManager.shared
-    @ObservedObject var statisticsRebuildParameters: BGFetchParameters = StatisticsManager.shared.statisticsRebuildParameters
+//    @ObservedObject var statisticsRebuildParameters: BGFetchParameters = StatisticsManager.shared.statisticsRebuildParameters
+    
+    @ObservedObject var statisticsRebuildManager: BGTaskManager = StatisticsManager.shared.statisticsRebuildManager
+    @ObservedObject var statisticsRebuildParameters: BGFetchParameters = StatisticsManager.shared.statisticsRebuildManager.bgFetchParameters
+    
     @State var stravaFetchDateText: String
     @State var savedStravaFetchDate: Int
     @State private var showingStatsRebuildDetailsPopup = false
@@ -138,7 +142,8 @@ struct SettingsResetView: View {
                     HStack {
                         Button(action: {
                             if !statisticsRebuildParameters.inProgress {
-                                statisticsManager.submitBuildStatisticsTask()
+                                statisticsManager.buildAllStatistics()
+
                             }
                             showingStatsRebuildDetailsPopup = true
                         }) {
@@ -157,7 +162,7 @@ struct SettingsResetView: View {
                         .popover(isPresented: $showingStatsRebuildDetailsPopup,
                                  attachmentAnchor: .point(.top),
                                  arrowEdge: .bottom) {
-                            BGStatsRebuildProgresssView(refreshParameters: statisticsRebuildParameters)
+                            BGStatsRebuildProgresssView(bgTaskManager: statisticsRebuildManager)
                                 .presentationCompactAdaptation(.popover)
                                 .presentationBackground(.regularMaterial)
                                 .frame(width: geometry.size.width * 0.8)
@@ -183,7 +188,7 @@ struct SettingsResetView: View {
                                      attachmentAnchor: .point(.top),
                                      arrowEdge: .bottom) {
                                 
-                                BGStatsRebuildProgresssView(refreshParameters: statisticsRebuildParameters)
+                                BGStatsRebuildProgresssView(bgTaskManager: statisticsRebuildManager)
                                     .presentationCompactAdaptation(.popover)
                                     .presentationBackground(.regularMaterial)
                                     .frame(width: geometry.size.width * 0.8)
@@ -194,39 +199,7 @@ struct SettingsResetView: View {
                     }
 
                 }
-                /*
-                VStack {
-                    HStack {
 
-                        Button(action: {
-                            
-                            StatisticsManager.shared.submitBuildStatisticsTask()
-
-                        })
-                        {
-                            Text("Rebuild statistics")
-                        }
-                        .buttonStyle(.glass)
-                        .glassEffect(.clear.tint(.blue))
-                        .disabled(statisticsManager.refreshInProgress)
-
-                        Spacer()
-                    }
-
-                    HStack {
-                        Text("Rebuild all statistics.")
-                            .font(.footnote).foregroundColor(.gray)
-                        Spacer()
-                    }
-                    
-                    HStack {
-                        Text("Last background rebuild completion \(statisticsManager.refreshCompleteDate ?? Date(timeIntervalSince1970: 0)).")
-                            .font(.footnote).foregroundColor(.gray)
-                        Spacer()
-                    }
-
-                }
-                */
                 
                 VStack {
                     HStack {

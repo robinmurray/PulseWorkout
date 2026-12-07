@@ -93,7 +93,7 @@ class BGFetchParameters: NSObject, Codable, ObservableObject {
         let delay = try container.decode(Double.self, forKey: .delay)
         let userDefaultsKey = try container.decode(String.self, forKey: .userDefaultsKey)
         
-        self.init(userDefaultsKey: userDefaultsKey)
+        self.init(userDefaultsKey: userDefaultsKey, pageSize: pageSize, delaySeconds: delay)
         // Assign decoded values to @Published properties
         self.inProgress = inProgress
         self.submitDate = submitDate
@@ -136,14 +136,14 @@ class BGFetchParameters: NSObject, Codable, ObservableObject {
         try container.encode(userDefaultsKey, forKey: .userDefaultsKey)
     }
     
-    init(userDefaultsKey: String) {
+    init(userDefaultsKey: String, pageSize: Int, delaySeconds: Double) {
         inProgress = false
         submitDate = nil
         earliestFetchDate = nil
         pageStartDate = nil
         pageEndDate = nil
         pagesCompleted = 0
-        pageSize = 1
+        self.pageSize = pageSize
         recordsCompleted = 0
         retryCount = 0
         highestRetryCount = 0
@@ -153,7 +153,7 @@ class BGFetchParameters: NSObject, Codable, ObservableObject {
         failedDate = nil
         cancelled = false
         cancelledDate = nil
-        delay = 15 * 60
+        delay = delaySeconds
         self.userDefaultsKey = userDefaultsKey
 
     }
@@ -208,10 +208,7 @@ class BGFetchParameters: NSObject, Codable, ObservableObject {
     
     /// Initialise parameters for a new fetch task
     func new(pageStartDate: Date?,
-             earliestFetchDate: Date?,
-             maxRetries: Int = 5,
-             delay: Double = 15 * 60,
-             pageSize: Int = 1) {
+             earliestFetchDate: Date?) {
 
         inProgress = false
         submitDate = nil
@@ -221,16 +218,13 @@ class BGFetchParameters: NSObject, Codable, ObservableObject {
             pageEndDate = Calendar.current.date(byAdding: .day, value: -10, to: psd)
         }
         pagesCompleted = 0
-        self.pageSize = pageSize
         recordsCompleted = 0
         retryCount = 0
         totalRetries = 0
         highestRetryCount = 0
-        self.maxRetries = maxRetries
         completeDate = nil
         cancelled = false
         cancelledDate = nil
-        self.delay = delay
         
         save()
     }
@@ -241,6 +235,15 @@ class BGFetchParameters: NSObject, Codable, ObservableObject {
 
         inProgress = true
         submitDate = Date.now
+        save()
+    }
+    
+    
+    /// Resume cancelled task
+    func resume() {
+        cancelled = false
+        cancelledDate = nil
+        inProgress = true
         save()
     }
     
@@ -346,6 +349,7 @@ class BGFetchParameters: NSObject, Codable, ObservableObject {
     /// Return true if task is currently in progress
     func isInProgress() -> Bool {
 
+        read()
         return inProgress
     }
 }

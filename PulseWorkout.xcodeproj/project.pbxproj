@@ -77,10 +77,6 @@
 		E413D4322D6F4EA80086FBB2 /* TrackPoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = E413D42E2D6F4EA80086FBB2 /* TrackPoint.swift */; };
 		E41501172D06196500C09200 /* Formatters.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4B5CEA72D02E0AC0094CA4F /* Formatters.swift */; };
 		E41501182D06196500C09200 /* Formatters.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4B5CEA72D02E0AC0094CA4F /* Formatters.swift */; };
-		E419FADD308F6ABE00BDBD9B /* BGStatsRebuild.swift in Sources */ = {isa = PBXBuildFile; fileRef = E419FADC308F6ABE00BDBD9B /* BGStatsRebuild.swift */; };
-		E419FADE308F6ABE00BDBD9B /* BGStatsRebuild.swift in Sources */ = {isa = PBXBuildFile; fileRef = E419FADC308F6ABE00BDBD9B /* BGStatsRebuild.swift */; };
-		E419FADF308F6ABE00BDBD9B /* BGStatsRebuild.swift in Sources */ = {isa = PBXBuildFile; fileRef = E419FADC308F6ABE00BDBD9B /* BGStatsRebuild.swift */; };
-		E419FAE0308F6ABE00BDBD9B /* BGStatsRebuild.swift in Sources */ = {isa = PBXBuildFile; fileRef = E419FADC308F6ABE00BDBD9B /* BGStatsRebuild.swift */; };
 		E41CFBA72AFCCBEF00FBEE5D /* LiveMetricCarouselItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = E41CFBA62AFCCBEF00FBEE5D /* LiveMetricCarouselItem.swift */; };
 		E420D7862B03D55300C0D7B2 /* LocationNotAuthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E420D7852B03D55300C0D7B2 /* LocationNotAuthView.swift */; };
 		E4212958298D79D3001B8AA9 /* BTDeviceDiscoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4212957298D79D3001B8AA9 /* BTDeviceDiscoverView.swift */; };
@@ -93,6 +89,10 @@
 		E4216BE22E3A3F0B0044F62F /* CKProcessAllActivityRecords.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4216BDE2E3A3F0B0044F62F /* CKProcessAllActivityRecords.swift */; };
 		E423136F2CF628EE00E6F4FB /* ProfileListItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E423136E2CF628EE00E6F4FB /* ProfileListItemView.swift */; };
 		E42313732CF752E100E6F4FB /* SwipeButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = E42313722CF752E100E6F4FB /* SwipeButton.swift */; };
+		E42A066D30BC28C500BC7951 /* BGTaskManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E42A066C30BC28C500BC7951 /* BGTaskManager.swift */; };
+		E42A066E30BC28C500BC7951 /* BGTaskManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E42A066C30BC28C500BC7951 /* BGTaskManager.swift */; };
+		E42A066F30BC28C500BC7951 /* BGTaskManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E42A066C30BC28C500BC7951 /* BGTaskManager.swift */; };
+		E42A067030BC28C500BC7951 /* BGTaskManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E42A066C30BC28C500BC7951 /* BGTaskManager.swift */; };
 		E42AD0912AE82094008E7B05 /* NewProfileDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E42AD0902AE82094008E7B05 /* NewProfileDetailView.swift */; };
 		E42AD0932AEBEEC8008E7B05 /* LiveMetricsPausedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E42AD0922AEBEEC8008E7B05 /* LiveMetricsPausedView.swift */; };
 		E45804172E044E4A00DCE79F /* DayOfWeekStatisticBarDonutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E45804162E044E4A00DCE79F /* DayOfWeekStatisticBarDonutView.swift */; };
@@ -144,6 +144,7 @@
 		E46EF0C82955C8E9006FA603 /* PausedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E46EF0C72955C8E9006FA603 /* PausedView.swift */; };
 		E46EF0CA2955F615006FA603 /* LiveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E46EF0C92955F615006FA603 /* LiveActivityManager.swift */; };
 		E474970E2982EB7F00EBB0DC /* BluetoothManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E474970D2982EB7F00EBB0DC /* BluetoothManager.swift */; };
+		E477020D30B5EAAE003B8681 /* SaveStravaActivitiesToCK.swift in Sources */ = {isa = PBXBuildFile; fileRef = E477020C30B5EAAE003B8681 /* SaveStravaActivitiesToCK.swift */; };
 		E47A2EC72D5F290D00297952 /* SegmentBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E47A2EC62D5F290D00297952 /* SegmentBarView.swift */; };
 		E47A2EC92D5FAEA100297952 /* DonutChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E47A2EC82D5FAEA100297952 /* DonutChartView.swift */; };
 		E487777A2E845795009523B6 /* DonutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E48777792E845795009523B6 /* DonutView.swift */; };
@@ -245,10 +246,6 @@
 		E4B3E8BA2EBE05EF009AF231 /* ActivityRecord_Analysis.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4B3E8B82EBE05EE009AF231 /* ActivityRecord_Analysis.swift */; };
 		E4B3E8BB2EBE05EF009AF231 /* ActivityRecord_Analysis.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4B3E8B82EBE05EE009AF231 /* ActivityRecord_Analysis.swift */; };
 		E4B3E8BC2EBE05EF009AF231 /* ActivityRecord_Analysis.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4B3E8B82EBE05EE009AF231 /* ActivityRecord_Analysis.swift */; };
-		E4B58F6C3077DDD600CD158A /* BGStravaRefresh.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4B58F6B3077DDD600CD158A /* BGStravaRefresh.swift */; };
-		E4B58F6D3077DDD600CD158A /* BGStravaRefresh.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4B58F6B3077DDD600CD158A /* BGStravaRefresh.swift */; };
-		E4B58F6E3077DDD600CD158A /* BGStravaRefresh.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4B58F6B3077DDD600CD158A /* BGStravaRefresh.swift */; };
-		E4B58F6F3077DDD600CD158A /* BGStravaRefresh.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4B58F6B3077DDD600CD158A /* BGStravaRefresh.swift */; };
 		E4B58FBC30782A3300CD158A /* BGAnalyzeAllActivities.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4B58FBB30782A3300CD158A /* BGAnalyzeAllActivities.swift */; };
 		E4B58FBD30782A3300CD158A /* BGAnalyzeAllActivities.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4B58FBB30782A3300CD158A /* BGAnalyzeAllActivities.swift */; };
 		E4B58FBE30782A3300CD158A /* BGAnalyzeAllActivities.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4B58FBB30782A3300CD158A /* BGAnalyzeAllActivities.swift */; };
@@ -453,7 +450,6 @@
 		E413D4242D6F49F40086FBB2 /* ActivityRecord_TrackRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityRecord_TrackRecord.swift; sourceTree = "<group>"; };
 		E413D4292D6F4B080086FBB2 /* ActivityRecord_XMLParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityRecord_XMLParser.swift; sourceTree = "<group>"; };
 		E413D42E2D6F4EA80086FBB2 /* TrackPoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackPoint.swift; sourceTree = "<group>"; };
-		E419FADC308F6ABE00BDBD9B /* BGStatsRebuild.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BGStatsRebuild.swift; sourceTree = "<group>"; };
 		E41CFBA62AFCCBEF00FBEE5D /* LiveMetricCarouselItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveMetricCarouselItem.swift; sourceTree = "<group>"; };
 		E420D7852B03D55300C0D7B2 /* LocationNotAuthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationNotAuthView.swift; sourceTree = "<group>"; };
 		E4212957298D79D3001B8AA9 /* BTDeviceDiscoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BTDeviceDiscoverView.swift; sourceTree = "<group>"; };
@@ -463,6 +459,7 @@
 		E4216BDE2E3A3F0B0044F62F /* CKProcessAllActivityRecords.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CKProcessAllActivityRecords.swift; sourceTree = "<group>"; };
 		E423136E2CF628EE00E6F4FB /* ProfileListItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileListItemView.swift; sourceTree = "<group>"; };
 		E42313722CF752E100E6F4FB /* SwipeButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwipeButton.swift; sourceTree = "<group>"; };
+		E42A066C30BC28C500BC7951 /* BGTaskManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BGTaskManager.swift; sourceTree = "<group>"; };
 		E42AD0902AE82094008E7B05 /* NewProfileDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewProfileDetailView.swift; sourceTree = "<group>"; };
 		E42AD0922AEBEEC8008E7B05 /* LiveMetricsPausedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveMetricsPausedView.swift; sourceTree = "<group>"; };
 		E45804162E044E4A00DCE79F /* DayOfWeekStatisticBarDonutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayOfWeekStatisticBarDonutView.swift; sourceTree = "<group>"; };
@@ -509,6 +506,7 @@
 		E46EF0CB29560A1F006FA603 /* PulseWorkout Watch App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "PulseWorkout Watch App.entitlements"; sourceTree = "<group>"; };
 		E46EF0CC29560B5B006FA603 /* PulseWorkout-Watch-App-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "PulseWorkout-Watch-App-Info.plist"; sourceTree = SOURCE_ROOT; };
 		E474970D2982EB7F00EBB0DC /* BluetoothManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluetoothManager.swift; sourceTree = "<group>"; };
+		E477020C30B5EAAE003B8681 /* SaveStravaActivitiesToCK.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaveStravaActivitiesToCK.swift; sourceTree = "<group>"; };
 		E47A2EC62D5F290D00297952 /* SegmentBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SegmentBarView.swift; sourceTree = "<group>"; };
 		E47A2EC82D5FAEA100297952 /* DonutChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DonutChartView.swift; sourceTree = "<group>"; };
 		E48777792E845795009523B6 /* DonutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DonutView.swift; sourceTree = "<group>"; };
@@ -544,7 +542,6 @@
 		E4AEC0A82D36443300DC0082 /* CloudKitNotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudKitNotificationManager.swift; sourceTree = "<group>"; };
 		E4B23ED02F5DDFE500539FA4 /* ActivityRecord_EPOC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityRecord_EPOC.swift; sourceTree = "<group>"; };
 		E4B3E8B82EBE05EE009AF231 /* ActivityRecord_Analysis.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityRecord_Analysis.swift; sourceTree = "<group>"; };
-		E4B58F6B3077DDD600CD158A /* BGStravaRefresh.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BGStravaRefresh.swift; sourceTree = "<group>"; };
 		E4B58FBB30782A3300CD158A /* BGAnalyzeAllActivities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BGAnalyzeAllActivities.swift; sourceTree = "<group>"; };
 		E4B5CEA72D02E0AC0094CA4F /* Formatters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatters.swift; sourceTree = "<group>"; };
 		E4B5CEAA2D02E1220094CA4F /* FormattersTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FormattersTest.swift; sourceTree = "<group>"; };
@@ -670,6 +667,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		E4087AAF30C72AC2000B5905 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				E4FE8AB83075379F003B3F8B /* BGFetchProgressView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
 		E413D4192D6F46FA0086FBB2 /* ActivityRecordClass */ = {
 			isa = PBXGroup;
 			children = (
@@ -695,6 +700,16 @@
 				E4CD4B2C2D915A7000BC1FC3 /* AsyncProgressView.swift */,
 			);
 			path = Controls;
+			sourceTree = "<group>";
+		};
+		E42A066B30BC287E00BC7951 /* BGTaskManager */ = {
+			isa = PBXGroup;
+			children = (
+				E4087AAF30C72AC2000B5905 /* Views */,
+				E42A066C30BC28C500BC7951 /* BGTaskManager.swift */,
+				E4FE8AD330753960003B3F8B /* BGFetchParameters.swift */,
+			);
+			path = BGTaskManager;
 			sourceTree = "<group>";
 		};
 		E458083B2E0717CF00DCE79F /* Views */ = {
@@ -820,6 +835,7 @@
 				E4CD4B122D8DB9DA00BC1FC3 /* StravaManager */,
 				E4CD4B522DB0DEFA00BC1FC3 /* UserMetricsManager */,
 				E4A455282EDB2ABE006CA090 /* UserProfile */,
+				E42A066B30BC287E00BC7951 /* BGTaskManager */,
 				E4B02F0E2DF46D9B006594AD /* StatisticsManager */,
 			);
 			path = "PulseWorkout App";
@@ -831,8 +847,6 @@
 				E46121EC2AAB67DC00E07749 /* Views */,
 				E46121EF2AADC86F00E07749 /* SettingsManager.swift */,
 				E4B58FBB30782A3300CD158A /* BGAnalyzeAllActivities.swift */,
-				E4B58F6B3077DDD600CD158A /* BGStravaRefresh.swift */,
-				E4FE8AD330753960003B3F8B /* BGFetchParameters.swift */,
 			);
 			path = SettingsManager;
 			sourceTree = "<group>";
@@ -928,7 +942,6 @@
 				E4941E5C2CD4BC5B0063421F /* AutoPauseSettingsView.swift */,
 				E4941E5E2CD4CAA90063421F /* AverageSettingsView.swift */,
 				E4941E612CD4CD2E0063421F /* CyclingPowerSettingsView.swift */,
-				E4FE8AB83075379F003B3F8B /* BGFetchProgressView.swift */,
 			);
 			path = iOS;
 			sourceTree = "<group>";
@@ -1094,7 +1107,6 @@
 				E45808752E07E76D00DCE79F /* StatisticsBucket.swift */,
 				E45808732E07E70700DCE79F /* StatisticsBucketArray.swift */,
 				E4A7D5402E8C2E650049514D /* StackedBarChartData.swift */,
-				E419FADC308F6ABE00BDBD9B /* BGStatsRebuild.swift */,
 			);
 			path = StatisticsManager;
 			sourceTree = "<group>";
@@ -1174,6 +1186,7 @@
 			children = (
 				E4CD4B002D8B146200BC1FC3 /* StravaOperation.swift */,
 				E4CD4B152D8DBAA500BC1FC3 /* FetchActivities.swift */,
+				E477020C30B5EAAE003B8681 /* SaveStravaActivitiesToCK.swift */,
 				E4CD4B1D2D8DBC2700BC1FC3 /* FetchActivity.swift */,
 				E4CD4B1B2D8DBBB300BC1FC3 /* FetchFullActivity.swift */,
 				E4CD4B172D8DBAFB00BC1FC3 /* FetchLatestActivities.swift */,
@@ -1530,8 +1543,6 @@
 				E413D42F2D6F4EA80086FBB2 /* TrackPoint.swift in Sources */,
 				E4A7D5412E8C2E650049514D /* StackedBarChartData.swift in Sources */,
 				E4E892C22F5B058A00C584EA /* ActivityRecord_VO2Max.swift in Sources */,
-				E419FADE308F6ABE00BDBD9B /* BGStatsRebuild.swift in Sources */,
-				E4B58F6D3077DDD600CD158A /* BGStravaRefresh.swift in Sources */,
 				E49612782E4F287800E3CA31 /* StatisticsProgressHeaderView.swift in Sources */,
 				E4CD4B162D8DBAA500BC1FC3 /* FetchActivities.swift in Sources */,
 				E4941E452CD29FB30063421F /* BTContentView.swift in Sources */,
@@ -1572,6 +1583,7 @@
 				E4AEC0902D1EC5CA00DC0082 /* Constants.swift in Sources */,
 				E45804172E044E4A00DCE79F /* DayOfWeekStatisticBarDonutView.swift in Sources */,
 				E4E8BAAB2D70C0900098D8E3 /* SettingsResetView.swift in Sources */,
+				E42A066E30BC28C500BC7951 /* BGTaskManager.swift in Sources */,
 				E4941E482CD29FCA0063421F /* BTDevice.swift in Sources */,
 				E492C0062D19568A0050B6E8 /* ImageCache.swift in Sources */,
 				E423136F2CF628EE00E6F4FB /* ProfileListItemView.swift in Sources */,
@@ -1617,6 +1629,7 @@
 				E4CD4B3E2DA81D7500BC1FC3 /* CKFetchRecordBlock.swift in Sources */,
 				E4941E4D2CD2A1030063421F /* BTDetailDeviceView.swift in Sources */,
 				E4094BBC2CD0C6D200915CCB /* ActivityProfile.swift in Sources */,
+				E477020D30B5EAAE003B8681 /* SaveStravaActivitiesToCK.swift in Sources */,
 				E4941E872CD7FBC50063421F /* ActivityHeaderView.swift in Sources */,
 				E49B8DD02EF317BE007A49AA /* StatisticsView.swift in Sources */,
 				E4CD4B352DA5831D00BC1FC3 /* CloudKitOperation.swift in Sources */,
@@ -1674,7 +1687,6 @@
 				E413D4312D6F4EA80086FBB2 /* TrackPoint.swift in Sources */,
 				E4E892CC2F5B071600C584EA /* ActivityRecord_TRIMP.swift in Sources */,
 				E400B6F82DFC17E100620569 /* CKSaveAndDelete.swift in Sources */,
-				E4B58F6C3077DDD600CD158A /* BGStravaRefresh.swift in Sources */,
 				E4B8863B2EBA52A900205E27 /* ActivityRecord_CSVFile.swift in Sources */,
 				E400B6F32DFC177F00620569 /* CKForceUpdate.swift in Sources */,
 				E492C0082D19BBF90050B6E8 /* DataCache.swift in Sources */,
@@ -1689,6 +1701,7 @@
 				E400B6FC2DFC181600620569 /* CKFetchRecordBlock.swift in Sources */,
 				E492C00C2D19BC260050B6E8 /* SettingsManager.swift in Sources */,
 				E413D41C2D6F476B0086FBB2 /* ActivityRecord_Cloudkit.swift in Sources */,
+				E42A067030BC28C500BC7951 /* BGTaskManager.swift in Sources */,
 				E400B6F42DFC179400620569 /* AltitudeChartImage.swift in Sources */,
 				E4A372FB2D12C8B8006A53F3 /* MigrationManager.swift in Sources */,
 				E4E892C02F5B058A00C584EA /* ActivityRecord_VO2Max.swift in Sources */,
@@ -1707,7 +1720,6 @@
 				E4B58FBF30782A3300CD158A /* BGAnalyzeAllActivities.swift in Sources */,
 				E492C00E2D19BDD00050B6E8 /* ActivityProfile.swift in Sources */,
 				E492C00A2D19BC1B0050B6E8 /* ActivityRecord.swift in Sources */,
-				E419FAE0308F6ABE00BDBD9B /* BGStatsRebuild.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1759,6 +1771,7 @@
 				E4CD4B362DA5831D00BC1FC3 /* CloudKitOperation.swift in Sources */,
 				E474970E2982EB7F00EBB0DC /* BluetoothManager.swift in Sources */,
 				E4B3E8BC2EBE05EF009AF231 /* ActivityRecord_Analysis.swift in Sources */,
+				E42A066F30BC28C500BC7951 /* BGTaskManager.swift in Sources */,
 				E413D4302D6F4EA80086FBB2 /* TrackPoint.swift in Sources */,
 				E40306832B22211000658A80 /* TopMenuView.swift in Sources */,
 				E4CD4B422DA81F9300BC1FC3 /* CKProfileQuery.swift in Sources */,
@@ -1794,10 +1807,8 @@
 				E4AAAF3B2E8FC4B900CBDC71 /* CKBlockSaveAndDelete.swift in Sources */,
 				E4B5CEA82D02E0AC0094CA4F /* Formatters.swift in Sources */,
 				E4CD4B262D8FFF8900BC1FC3 /* AlertView.swift in Sources */,
-				E4B58F6E3077DDD600CD158A /* BGStravaRefresh.swift in Sources */,
 				E4941E862CD7FBC50063421F /* ActivityHeaderView.swift in Sources */,
 				E4212958298D79D3001B8AA9 /* BTDeviceDiscoverView.swift in Sources */,
-				E419FADF308F6ABE00BDBD9B /* BGStatsRebuild.swift in Sources */,
 				E421295A298EC383001B8AA9 /* BTStartDiscoverView.swift in Sources */,
 				E40F886B2AA5D31400E00F25 /* SimpleXML.swift in Sources */,
 				E46EF08429537CA1006FA603 /* PulseWorkout_Watch_App.swift in Sources */,
@@ -1858,7 +1869,6 @@
 				E400B6F72DFC17E100620569 /* CKSaveAndDelete.swift in Sources */,
 				E4D28B152CC3A7A700F27626 /* DataCacheTest.swift in Sources */,
 				E4AAAF3C2E8FC4B900CBDC71 /* CKBlockSaveAndDelete.swift in Sources */,
-				E419FADD308F6ABE00BDBD9B /* BGStatsRebuild.swift in Sources */,
 				E4A4552A2EDB2B37006CA090 /* UserProfile.swift in Sources */,
 				E406C7C52C667F6F0015C4F3 /* GeneralUtilitiesTest.swift in Sources */,
 				E4E892C12F5B058A00C584EA /* ActivityRecord_VO2Max.swift in Sources */,
@@ -1881,11 +1891,11 @@
 				E4F39EF22F46149200B90DBA /* AppLogger.swift in Sources */,
 				E400B6ED2DFC173600620569 /* Constants.swift in Sources */,
 				E4E8BAB42D76DB140098D8E3 /* AltitudeChartImage.swift in Sources */,
+				E42A066D30BC28C500BC7951 /* BGTaskManager.swift in Sources */,
 				E413D4212D6F48300086FBB2 /* ActivityRecord_Strava.swift in Sources */,
 				E4CD4B2A2D91409900BC1FC3 /* AsyncProgress.swift in Sources */,
 				E492C01F2D1DCA680050B6E8 /* BTDevice.swift in Sources */,
 				E413D41E2D6F476B0086FBB2 /* ActivityRecord_Cloudkit.swift in Sources */,
-				E4B58F6F3077DDD600CD158A /* BGStravaRefresh.swift in Sources */,
 				E4B8863A2EBA52A900205E27 /* ActivityRecord_CSVFile.swift in Sources */,
 				E413D4322D6F4EA80086FBB2 /* TrackPoint.swift in Sources */,
 				E4BEF4D92EA7EF3300856924 /* StatisticsBucketArray.swift in Sources */,
@@ -1956,7 +1966,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = "PulseWorkout Phone App/PulseWorkout Phone App.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 420;
+				CURRENT_PROJECT_VERSION = 520;
 				DEVELOPMENT_ASSET_PATHS = "\"PulseWorkout Phone App/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -2001,7 +2011,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = "PulseWorkout Phone App/PulseWorkout Phone App.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 420;
+				CURRENT_PROJECT_VERSION = 520;
 				DEVELOPMENT_ASSET_PATHS = "\"PulseWorkout Phone App/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -2044,7 +2054,7 @@
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 420;
+				CURRENT_PROJECT_VERSION = 520;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -2068,7 +2078,7 @@
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 420;
+				CURRENT_PROJECT_VERSION = 520;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -2091,7 +2101,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 420;
+				CURRENT_PROJECT_VERSION = 520;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -2118,7 +2128,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 420;
+				CURRENT_PROJECT_VERSION = 520;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -2265,7 +2275,7 @@
 				CODE_SIGN_ENTITLEMENTS = "PulseWorkout Watch App/PulseWorkout Watch App.entitlements";
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 420;
+				CURRENT_PROJECT_VERSION = 520;
 				DEVELOPMENT_ASSET_PATHS = "\"PulseWorkout Watch App/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -2304,7 +2314,7 @@
 				CODE_SIGN_ENTITLEMENTS = "PulseWorkout Watch App/PulseWorkout Watch App.entitlements";
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 420;
+				CURRENT_PROJECT_VERSION = 520;
 				DEVELOPMENT_ASSET_PATHS = "\"PulseWorkout Watch App/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -2341,7 +2351,7 @@
 			buildSettings = {
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 420;
+				CURRENT_PROJECT_VERSION = 520;
 				INFOPLIST_KEY_CFBundleDisplayName = PulseWorkout;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = MurrayNet.PulseWorkout;
@@ -2357,7 +2367,7 @@
 			buildSettings = {
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 420;
+				CURRENT_PROJECT_VERSION = 520;
 				INFOPLIST_KEY_CFBundleDisplayName = PulseWorkout;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = MurrayNet.PulseWorkout;
@@ -2374,7 +2384,7 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 420;
+				CURRENT_PROJECT_VERSION = 520;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "MurrayNet.PulseWorkout-Watch-AppTests";
@@ -2393,7 +2403,7 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 420;
+				CURRENT_PROJECT_VERSION = 520;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "MurrayNet.PulseWorkout-Watch-AppTests";
@@ -2412,7 +2422,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 420;
+				CURRENT_PROJECT_VERSION = 520;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_LSApplicationCategoryType = "";
 				MARKETING_VERSION = 1.0;
@@ -2431,7 +2441,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 420;
+				CURRENT_PROJECT_VERSION = 520;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_LSApplicationCategoryType = "";
 				MARKETING_VERSION = 1.0;

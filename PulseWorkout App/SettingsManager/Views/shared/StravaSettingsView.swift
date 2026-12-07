@@ -18,7 +18,8 @@ private func getFetchDate() -> Date {
 
 struct StravaSettingsView: View {
     @ObservedObject var settingsManager: SettingsManager = SettingsManager.shared
-    @ObservedObject var stravaRefreshParameters = SettingsManager.shared.stravaRefreshParameters
+    @ObservedObject var stravaRefreshManager: BGTaskManager = SettingsManager.shared.stravaRefreshManager
+    @ObservedObject var stravaRefreshParameters = SettingsManager.shared.stravaRefreshManager.bgFetchParameters
 
     @State private var stravaFetchFromDate: Date
     @State private var showingLastFetchDetailsPopup = false
@@ -132,7 +133,7 @@ struct StravaSettingsView: View {
                     
                     Button(action: {
                         if !stravaRefreshParameters.inProgress {
-                            settingsManager.submitNewFullStravaRefreshTask(from: stravaFetchFromDate)
+                            stravaRefreshManager.submitNewTask(from: nil)
                         }
                         showingFetchDetailsPopup = true
                     }) {
@@ -151,7 +152,7 @@ struct StravaSettingsView: View {
                     .popover(isPresented: $showingFetchDetailsPopup,
                              attachmentAnchor: .point(.top),
                              arrowEdge: .bottom) {
-                        BGStravaFetchProgresssView(refreshParameters: stravaRefreshParameters)
+                        BGStravaFetchProgresssView(bgTaskManager: stravaRefreshManager)
                             .presentationCompactAdaptation(.popover)
                             .presentationBackground(.regularMaterial)
                             .frame(width: geometry.size.width * 0.8)
@@ -185,7 +186,7 @@ struct StravaSettingsView: View {
                                 .popover(isPresented: $showingLastFetchDetailsPopup,
                                          attachmentAnchor: .point(.top),
                                          arrowEdge: .bottom) {
-                                        BGStravaFetchProgresssView(refreshParameters: stravaRefreshParameters)
+                                        BGStravaFetchProgresssView(bgTaskManager: stravaRefreshManager)
                                             .presentationCompactAdaptation(.popover)
                                             .presentationBackground(.regularMaterial)
                                             .frame(width: geometry.size.width * 0.8)

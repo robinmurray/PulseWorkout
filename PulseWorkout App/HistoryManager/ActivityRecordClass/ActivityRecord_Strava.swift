@@ -410,7 +410,7 @@ extension ActivityRecord {
 
 
         if !timeStreamPresent {
-            logger.error("No time stream!")
+            logger.info("No time stream! - not creating track points")
             return
         }
 

@@ -12,12 +12,17 @@ class CKQueryForStravaIdOperation: CloudKitOperation {
     
     var stravaId: Int
     var completionFunction: ([CKRecord]) -> Void
+    var failureCompletionFunction: () -> Void
     var qualityOfService: QualityOfService
     
-    init(stravaId: Int, completionFunction: @escaping ([CKRecord]) -> Void, qualityOfService: QualityOfService = DEFAULT_CLOUDKIT_QOS) {
+    init(stravaId: Int,
+         completionFunction: @escaping ([CKRecord]) -> Void,
+         failureCompletionFunction: @escaping () -> Void = { },
+         qualityOfService: QualityOfService = DEFAULT_CLOUDKIT_QOS) {
 
         self.stravaId = stravaId
         self.completionFunction = completionFunction
+        self.failureCompletionFunction = failureCompletionFunction
         self.qualityOfService = qualityOfService
         
         super.init()
@@ -34,6 +39,7 @@ class CKQueryForStravaIdOperation: CloudKitOperation {
 
         CKFetchRecordBlockOperation(query: operation,
                                     blockCompletionFunction: completionFunction,
+                                    failureCompletionFunction: failureCompletionFunction,
                                     qualityOfService: qualityOfService).execute()
 
     }

@@ -85,9 +85,10 @@ class SettingsManager: NSObject, ObservableObject  {
     /// Flag to show if activities being re-analyzed
     @Published var analysisInProgress: Bool = false
     
-
-    /// Persistent parameters to manage strava refresh task
-    @Published var stravaRefreshParameters = BGFetchParameters(userDefaultsKey: "stravaRefreshParameters")
+    @Published var stravaRefreshManager = BGTaskManager(taskIdentifier: "MurrayNet.PulseWorkout-Phone-App.fullStravaRefresh",
+                                                        userDefaultsKey: "stravaRefreshParameters",
+                                                        pageSize: 10,
+                                                        delaySeconds: 15 * 60)
 
     var userPowerMetrics: UserPowerMetrics
     
@@ -130,7 +131,7 @@ class SettingsManager: NSObject, ObservableObject  {
         super.init()
 
         // Get the persisted BG Strava Refresh Parameters
-        self.stravaRefreshParameters.read()
+//        self.stravaRefreshParameters.read()
         
         readFromCloudKit()
     }
